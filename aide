@@ -1,0 +1,25 @@
+1. Identification et Temps 📅
+order date (DateOrders) : Pour analyser les tendances saisonnières.
+
+Order Id : L'identifiant unique de chaque transaction.
+
+2. Performance Financière 💶
+Sales : Le chiffre d'affaires brut.
+
+Order Item Total : Le montant net payé (après remises).
+
+Order Profit Per Order : Le bénéfice réalisé sur chaque ligne de commande.
+
+Order Item Discount : Pour voir l'impact des promotions sur les ventes.
+
+3. Informations Produits et Clients 👤
+Category Name : Pour grouper les performances par famille de produits (Sports, Electronics, etc.).
+
+Order Item Quantity : Le volume de produits vendus.
+
+Customer City / Country : Pour l'analyse géographique des ventes.
+
+4. Logistique (Bonus Travail) 🚚
+Delivery Status : Pour voir si les produits arrivent à temps (très utile pour le "Supply Chain").
+
+Late_delivery_risk : Un indicateur binaire pour prédire les retards.
