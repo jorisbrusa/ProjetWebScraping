@@ -19,9 +19,9 @@ colonnes_utiles = [
 # Chargement du fichier
 df = pd.read_csv('DataCoSupplyChainDataset.csv', usecols=colonnes_utiles, encoding='ISO-8859-1')
 # Affichage des premières lignes du DataFrame
-# print(df.head())
+print(df.head())
 # Affichage des informations sur le DataFrame
-# print(df.info())
+print(df.info())
 # Conversion de la colonne date en format datetime
 df['order date (DateOrders)'] = pd.to_datetime(df['order date (DateOrders)'])
 # Agrégation des données par mois
@@ -50,13 +50,13 @@ plt.grid(True, linestyle='--', alpha=0.6)
 
 # 4. Affichage
 plt.tight_layout() # Ajuste automatiquement les marges
-# plt.show()
+plt.show()
 
 # On calcule le CA total par catégorie
 top_categories = df.groupby('Category Name')['Sales'].sum().sort_values(ascending=False).head(10)
 
-#print("--- Top 10 des Catégories par Ventes ---")
-#print(top_categories)
+print("--- Top 10 des Catégories par Ventes ---")
+print(top_categories)
 # Création d'un graphique en barres pour les top catégories
 # 1. On prépare les données (Top 10)
 categories = top_categories.index
@@ -74,7 +74,7 @@ plt.grid(axis='x', linestyle='--', alpha=0.7)
 
 # 4. Affichage
 plt.tight_layout()
-#plt.show()
+plt.show()
 
 # On calcule le CA total ET le Profit total par catégorie
 comparison_data = df.groupby('Category Name').agg({
@@ -82,7 +82,7 @@ comparison_data = df.groupby('Category Name').agg({
     'Order Profit Per Order': 'sum'
 }).sort_values(by='Sales', ascending=False).head(10)
 
-#print(comparison_data)
+print(comparison_data)
 
 # Création de la colonne Marge en pourcentage
 df['Margin_Percentage'] = (df['Order Profit Per Order'] / df['Sales']) * 100
@@ -93,7 +93,7 @@ margin_analysis = df.groupby('Category Name').agg({
     'Margin_Percentage': 'mean'
 }).sort_values(by='Sales', ascending=False).head(10)
 
-#print(margin_analysis)
+print(margin_analysis)
 
 # Analyse par ville
 city_analysis = df.groupby('Customer City').agg({
@@ -107,7 +107,7 @@ city_analysis.columns = ['Total_Profit', 'Average_Profit', 'Order_Count', 'Total
 # On trie par Profit Total pour voir les extrêmes
 city_analysis = city_analysis.sort_values(by='Total_Profit', ascending=True)
 
-#print(city_analysis.head(10)) # Affiche les 10 villes les MOINS rentables
+print(city_analysis.head(10)) # Affiche les 10 villes les MOINS rentables
 
 city_perf = df.groupby('Customer City').agg({
     'Order Profit Per Order': ['sum', 'mean'],
@@ -121,8 +121,8 @@ city_perf.columns = ['Total_Profit', 'Avg_Profit_Order', 'Total_Sales', 'Avg_Sal
 # On trie pour voir les villes avec les plus gros profits négatifs
 villes_perte = city_perf.sort_values(by='Total_Profit').head(10)
 
-#print("--- Top 10 des Villes générant le plus de pertes ---")
-#print(villes_perte)
+print("--- Top 10 des Villes générant le plus de pertes ---")
+print(villes_perte)
 
 # Calcul de l'écart (Remise)
 df['Discount_Amount'] = df['Sales'] - df['Order Item Total']
@@ -131,8 +131,8 @@ df['Discount_Amount'] = df['Sales'] - df['Order Item Total']
 villes_perte_noms = villes_perte.index
 discount_check = df[df['Customer City'].isin(villes_perte_noms)].groupby('Customer City')['Discount_Amount'].mean()
 
-#print("\n--- Remise moyenne dans les villes en perte ---")
-#print(discount_check)
+print("\n--- Remise moyenne dans les villes en perte ---")
+print(discount_check)
 
 # 1. Calcul des nouveaux indicateurs
 df['Profit_Per_Item'] = df['Order Profit Per Order'] / df['Order Item Quantity']
